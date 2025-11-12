@@ -1,0 +1,79 @@
+
+For the Creation of New_User in MSSQL :
+	You can create a SQL login (with username and password) using this command:
+
+step to follow : :
+
+	step 1:
+		Login to Existing user login in Sql Server Manager
+	step 2:
+		Then Click on New Query which is seen in top left in sql server Manger
+		
+		Queries to place are :
+
+			Create a New Login at the Server Level :
+
+				You can create a SQL login (with username and password) using this command
+					
+					CREATE LOGIN your_username WITH PASSWORD = 'your_password';
+
+				Example:
+
+					CREATE LOGIN test_user WITH PASSWORD = 'Test@1234';
+
+
+			✅ This creates a server-level login (not yet tied to a specific database).
+
+	🗄️ Step 3: Create a Database User for That Login
+
+		Now, switch to your target database and create a database user linked to that login:
+		
+		Query :
+			USE your_database_name;
+			CREATE USER your_username FOR LOGIN your_username;
+
+
+		Example:
+
+			USE MedicalDB;
+			CREATE USER test_user FOR LOGIN test_user;
+
+	🔐 Step 4: Grant Permissions (Optional)
+
+		You can decide how much access the user should have.
+
+		Give full access (db_owner):
+	
+		Query :
+
+			ALTER ROLE db_owner ADD MEMBER test_user;
+
+
+			Or give read-only access:
+
+				ALTER ROLE db_datareader ADD MEMBER test_user;
+
+
+			Or read/write access:
+
+				ALTER ROLE db_datareader ADD MEMBER test_user;
+				ALTER ROLE db_datawriter ADD MEMBER test_user;
+
+	🧾 Step 5: Verify the User
+
+		To verify if the user has been created successfully:
+
+		Query : 
+	
+			SELECT name, type_desc FROM sys.database_principals WHERE name = 'test_user';
+	Step 6 :
+		In the Properties by Right clicking  on present Connection then go to  Propeties -> Security ->Windows Authentication to SQL server and windows  auth; and press OK..
+
+then Restart the sql server manager 
+
+and then  in Open SQL Server Configuration Manager → SQL Server  Services → Restart the SQl Express..
+
+Then Start Login to sql server Manager with user name and Password ,(change  the Authentication too Sql Server Authentication);
+
+...............................................................................................................................
+
